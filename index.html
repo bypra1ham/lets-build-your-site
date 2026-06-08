@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Project Brief — S. Pratham</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+  <style>
+    :root {
+      --ink: #0f0e0c;
+      --paper: #f5f0e8;
+      --accent: #1a3a2a;
+      --accent-light: #2d5c42;
+      --muted: #7a7060;
+      --border: #d4cfc4;
+      --error: #8b2020;
+      --success: #1a3a2a;
+      --card: #faf7f2;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      padding: 48px 24px 80px;
+    }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 28px;
+      margin-bottom: 52px;
+    }
+
+    .header-eyebrow {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .header h1 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .header p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 540px;
+    }
+
+    /* Section */
+    .section {
+      margin-bottom: 52px;
+    }
+
+    .section-label {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Fields */
+    .field {
+      margin-bottom: 28px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .label-note {
+      font-weight: 300;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    textarea,
+    select {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 12px 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--ink);
+      transition: border-color 0.15s, box-shadow 0.15s;
+      appearance: none;
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(26, 58, 42, 0.08);
+    }
+
+    textarea { resize: vertical; min-height: 100px; line-height: 1.6; }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a7060' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 38px;
+      cursor: pointer;
+    }
+
+    /* Two-col grid */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    /* Radio / Checkbox groups */
+    .options-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      position: relative;
+    }
+
+    .option-item:has(input:checked) {
+      border-color: var(--accent);
+      background: #eef4f0;
+    }
+
+    .option-item input[type="radio"],
+    .option-item input[type="checkbox"] {
+      width: 16px;
+      min-width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .option-text strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .option-text span {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Budget slider */
+    .budget-display {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .budget-display sub {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted);
+      font-family: 'DM Sans', sans-serif;
+      vertical-align: baseline;
+      margin-left: 4px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 4px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 0;
+    }
+
+    .budget-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* File upload */
+    .upload-zone {
+      border: 1px dashed var(--border);
+      border-radius: 4px;
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      background: var(--card);
+      position: relative;
+    }
+
+    .upload-zone:hover { border-color: var(--accent); background: #eef4f0; }
+
+    .upload-zone input[type="file"] {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      opacity: 0; cursor: pointer;
+    }
+
+    .upload-icon {
+      font-size: 24px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .upload-zone p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .upload-zone strong { color: var(--ink); font-weight: 500; }
+    #file-name { font-size: 12px; color: var(--accent-light); margin-top: 8px; }
+
+    /* Members row */
+    .members-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .member-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    @media (max-width: 560px) {
+      .member-row { grid-template-columns: 1fr; }
+    }
+
+    .remove-btn {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      width: 36px; height: 36px;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.15s, color 0.15s;
+      flex-shrink: 0;
+    }
+
+    .remove-btn:hover { border-color: var(--error); color: var(--error); }
+
+    .add-member-btn {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .add-member-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Submit */
+    .submit-section {
+      border-top: 1px solid var(--border);
+      padding-top: 40px;
+      margin-top: 8px;
+    }
+
+    .submit-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .submit-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 15px 36px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: background 0.15s, transform 0.1s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .submit-btn:hover { background: var(--accent-light); }
+    .submit-btn:active { transform: scale(0.98); }
+    .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--accent);
+      color: #fff;
+      padding: 14px 24px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 400;
+      opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      z-index: 999;
+      white-space: nowrap;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast.error { background: var(--error); }
+
+    /* Watermark */
+    .footer {
+      margin-top: 60px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--border);
+      letter-spacing: 0.1em;
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <header class="header">
+    <p class="header-eyebrow">Web Development — Project Brief</p>
+    <h1>Let's build<br><em>your website.</em></h1>
+    <p>Fill in the details below so we can understand your project and get started. No technical knowledge needed — just answer in plain English. Takes about 5 minutes.</p>
+  </header>
+
+  <form id="brief-form">
+
+    <!-- Section 1: Company -->
+    <div class="section">
+      <div class="section-label">01 — About Your Company</div>
+
+      <div class="field">
+        <label for="company-name">Name of your company or business</label>
+        <input type="text" id="company-name" name="company_name" placeholder="e.g. My Future First Ltd." required />
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="contact-name">Your full name <span class="label-note">(person we'll talk to)</span></label>
+          <input type="text" id="contact-name" name="contact_name" placeholder="e.g. James Collins" required />
+        </div>
+        <div class="field">
+          <label for="contact-role">Your role in the company</label>
+          <input type="text" id="contact-role" name="contact_role" placeholder="e.g. Director, Manager" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="contact-email">Your email address</label>
+          <input type="email" id="contact-email" name="contact_email" placeholder="you@company.com" required />
+        </div>
+        <div class="field">
+          <label for="contact-phone">Phone / WhatsApp <span class="label-note">(optional)</span></label>
+          <input type="tel" id="contact-phone" name="contact_phone" placeholder="+44 7xxx xxxxxx" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Team -->
+    <div class="section">
+      <div class="section-label">02 — Your Team on This Project</div>
+
+      <div class="field">
+        <label>Other people involved in this project <span class="label-note">(optional — who else should we know about?)</span></label>
+        <div class="members-list" id="members-list">
+          <div class="member-row">
+            <input type="text" name="member_name_1" placeholder="Full name" />
+            <input type="text" name="member_role_1" placeholder="Their role (e.g. Marketing)" />
+            <button type="button" class="remove-btn" onclick="removeMember(this)" title="Remove">×</button>
+          </div>
+        </div>
+        <button type="button" class="add-member-btn" onclick="addMember()">+ Add another person</button>
+      </div>
+
+      <div class="field">
+        <label for="decision-maker">Who has the final say on approvals? <span class="label-note">(if different from you)</span></label>
+        <input type="text" id="decision-maker" name="decision_maker" placeholder="Name and role" />
+      </div>
+    </div>
+
+    <!-- Section 3: Domain -->
+    <div class="section">
+      <div class="section-label">03 — Your Website Address (Domain)</div>
+
+      <div class="field">
+        <label>Which website address do you prefer?<br><span class="label-note">Think of it like your shop sign — both say the same business name, just ending differently.</span></label>
+        <div class="options-group" style="margin-top: 12px;">
+          <label class="option-item">
+            <input type="radio" name="domain_choice" value="myfuturefirst.co.uk" required />
+            <div class="option-text">
+              <strong>myfuturefirst.co.uk</strong>
+              <span>Signals you're a UK-based business. Best if most of your customers are in the UK.</span>
+            </div>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="domain_choice" value="myfuturefirst.org" />
+            <div class="option-text">
+              <strong>myfuturefirst.org</strong>
+              <span>Works worldwide. Often associated with organisations, charities, and communities.</span>
+            </div>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="domain_choice" value="no_preference" />
+            <div class="option-text">
+              <strong>No preference — you decide</strong>
+              <span>We'll recommend the best fit based on your goals.</span>
+            </div>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 4: Hosting -->
+    <div class="section">
+      <div class="section-label">04 — Hosting Preference</div>
+
+      <div class="field">
+        <label>Where would you like the website to be hosted (stored and live online)?<br><span class="label-note">Think of hosting like renting the land where your shop sits. We handle everything — just let us know your preference.</span></label>
+        <div class="options-group" style="margin-top: 12px;">
+          <label class="option-item">
+            <input type="radio" name="hosting_choice" value="hostinger_full" required />
+            <div class="option-text">
+              <strong>Hostinger — All in one place ✅ Recommended for simplicity</strong>
+              <span>Your website address and hosting are managed on one platform. Easy to renew, easy to manage. Cost: approx. ₹800/month (£7–8/month).</span>
+            </div>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="hosting_choice" value="hostinger_domain_vercel_hosting" />
+            <div class="option-text">
+              <strong>Hostinger (address only) + Vercel (hosting) — Lower cost option</strong>
+              <span>Your website address from Hostinger, website hosted on Vercel's free plan. Saves on monthly hosting cost but has some limits on traffic and support. Best for lower-budget projects.</span>
+            </div>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="hosting_choice" value="no_preference" />
+            <div class="option-text">
+              <strong>Not sure — advise us</strong>
+              <span>We'll suggest what's best based on your budget and needs.</span>
+            </div>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 5: Budget -->
+    <div class="section">
+      <div class="section-label">05 — Your Budget</div>
+
+      <div class="field">
+        <label>What is your rough budget for building the website? <span class="label-note">(one-time development cost, not monthly)</span></label>
+        <div style="margin-top: 16px;">
+          <div class="budget-display" id="budget-display">₹30,000 <sub>≈ £280</sub></div>
+          <input type="range" id="budget-slider" name="budget_inr" min="10000" max="200000" step="5000" value="30000" oninput="updateBudget(this.value)" />
+          <div class="budget-labels">
+            <span>₹10,000 (£95)</span>
+            <span>₹1,00,000 (£950)</span>
+            <span>₹2,00,000 (£1,890)</span>
+          </div>
+        </div>
+        <div class="field" style="margin-top: 16px;">
+          <label for="budget-note">Anything to add about budget? <span class="label-note">(optional)</span></label>
+          <textarea id="budget-note" name="budget_note" placeholder="e.g. We're flexible if the scope is right. / We have a firm ceiling of £X." style="min-height: 70px;"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 6: Website Details -->
+    <div class="section">
+      <div class="section-label">06 — About Your Website</div>
+
+      <div class="field">
+        <label for="website-purpose">What is the main purpose of your website?</label>
+        <textarea id="website-purpose" name="website_purpose" placeholder="e.g. We want people to learn about our services and book a consultation. We also want an FAQ page." required></textarea>
+      </div>
+
+      <div class="field">
+        <label for="page-count">Roughly how many pages do you think you need? <span class="label-note">(a guess is fine)</span></label>
+        <select id="page-count" name="page_count">
+          <option value="">— Select —</option>
+          <option>1–3 pages (small, simple site)</option>
+          <option>4–6 pages (medium site)</option>
+          <option>7–10 pages (larger site)</option>
+          <option>10+ pages (I'll explain below)</option>
+          <option>Not sure</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="reference-sites">Any websites you like the look or feel of? <span class="label-note">(paste links or just describe)</span></label>
+        <textarea id="reference-sites" name="reference_sites" placeholder="e.g. I love how apple.com looks — clean and modern. Or: something warm and professional like a law firm site." style="min-height: 70px;"></textarea>
+      </div>
+
+      <div class="field">
+        <label>What content do you already have ready? <span class="label-note">(tick all that apply)</span></label>
+        <div class="options-group" style="margin-top: 10px;">
+          <label class="option-item">
+            <input type="checkbox" name="content_ready" value="logo" />
+            <div class="option-text"><strong>Logo</strong><span>We have a logo file ready.</span></div>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="content_ready" value="text" />
+            <div class="option-text"><strong>Written content / text</strong><span>We know what we want to say on each page.</span></div>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="content_ready" value="photos" />
+            <div class="option-text"><strong>Photos or images</strong><span>We have photos we want to use.</span></div>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="content_ready" value="nothing" />
+            <div class="option-text"><strong>Nothing yet — we need help with all of it</strong></div>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="timeline">When do you need the website live? <span class="label-note">(roughly)</span></label>
+        <select id="timeline" name="timeline">
+          <option value="">— Select —</option>
+          <option>As soon as possible (within 2 weeks)</option>
+          <option>Within 1 month</option>
+          <option>Within 2–3 months</option>
+          <option>No rush — quality over speed</option>
+          <option>I have a specific date (I'll mention it below)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Section 7: Documentation Upload -->
+    <div class="section">
+      <div class="section-label">07 — Upload Your Document <span class="label-note" style="text-transform:none; font-size:11px;">(optional)</span></div>
+
+      <div class="field">
+        <label>If you have any written document, notes, or PDF describing what you want — upload it here.</label>
+        <div class="upload-zone" style="margin-top: 10px;">
+          <input type="file" id="doc-upload" name="doc_upload" accept=".pdf,.doc,.docx,.txt,.png,.jpg" />
+          <span class="upload-icon">📎</span>
+          <p><strong>Click to upload</strong> or drag and drop<br>PDF, Word doc, image, or text file — max 10MB</p>
+          <p id="file-name"></p>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-top:8px;">Note: Because this form sends by email, we'll receive a note that you have a document. Please also email the file directly to <strong>workwithme@prthm.is-a.dev</strong> for fastest processing.</p>
+      </div>
+    </div>
+
+    <!-- Section 8: Anything Else -->
+    <div class="section">
+      <div class="section-label">08 — Anything Else</div>
+      <div class="field">
+        <label for="extra-notes">Is there anything else you'd like us to know? Questions, concerns, ideas — anything.</label>
+        <textarea id="extra-notes" name="extra_notes" placeholder="e.g. We'd like to be able to update the website ourselves later. / We have a specific colour scheme in mind." style="min-height: 100px;"></textarea>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="submit-section">
+      <p class="submit-note">By submitting this form, you're not committing to anything — this is just so we can understand your project and get back to you with a proposal. We'll respond within 1–2 business days.</p>
+      <button type="submit" class="submit-btn" id="submit-btn">
+        <span>Submit Project Brief</span>
+        <span>→</span>
+      </button>
+    </div>
+
+  </form>
+
+  <div class="footer">S. Pratham · Web Development · workwithme@prthm.is-a.dev</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // EmailJS — replace with your actual public key + service/template IDs
+  emailjs.init("YOUR_EMAILJS_PUBLIC_KEY");
+
+  // Budget slider
+  function updateBudget(val) {
+    const inr = parseInt(val).toLocaleString('en-IN');
+    const gbp = Math.round(parseInt(val) / 105.8);
+    document.getElementById('budget-display').innerHTML = `₹${inr} <sub>≈ £${gbp}</sub>`;
+  }
+
+  // File name display
+  document.getElementById('doc-upload').addEventListener('change', function() {
+    const name = this.files[0]?.name || '';
+    document.getElementById('file-name').textContent = name ? `Selected: ${name}` : '';
+  });
+
+  // Members
+  let memberCount = 1;
+  function addMember() {
+    memberCount++;
+    const row = document.createElement('div');
+    row.className = 'member-row';
+    row.innerHTML = `
+      <input type="text" name="member_name_${memberCount}" placeholder="Full name" />
+      <input type="text" name="member_role_${memberCount}" placeholder="Their role" />
+      <button type="button" class="remove-btn" onclick="removeMember(this)" title="Remove">×</button>
+    `;
+    document.getElementById('members-list').appendChild(row);
+  }
+
+  function removeMember(btn) {
+    const list = document.getElementById('members-list');
+    if (list.children.length > 1) btn.closest('.member-row').remove();
+  }
+
+  // Toast
+  function showToast(msg, isError = false) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast' + (isError ? ' error' : '');
+    setTimeout(() => t.classList.add('show'), 10);
+    setTimeout(() => t.classList.remove('show'), 4000);
+  }
+
+  // Collect members
+  function getMembers() {
+    const rows = document.querySelectorAll('#members-list .member-row');
+    const members = [];
+    rows.forEach(r => {
+      const name = r.querySelector('input[name^="member_name"]').value.trim();
+      const role = r.querySelector('input[name^="member_role"]').value.trim();
+      if (name) members.push(`${name} (${role || 'role not specified'})`);
+    });
+    return members.join(', ') || 'None listed';
+  }
+
+  // Get checked checkboxes
+  function getChecked(name) {
+    return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value).join(', ') || 'None selected';
+  }
+
+  // Submit
+  document.getElementById('brief-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.querySelector('span').textContent = 'Sending…';
+
+    const f = this;
+    const val = id => document.getElementById(id)?.value || '';
+    const radio = name => document.querySelector(`input[name="${name}"]:checked`)?.value || 'Not selected';
+
+    const params = {
+      to_email: 'workwithme@prthm.is-a.dev',
+      company_name:    f.company_name.value,
+      contact_name:    f.contact_name.value,
+      contact_role:    f.contact_role.value || '—',
+      contact_email:   f.contact_email.value,
+      contact_phone:   f.contact_phone.value || '—',
+      decision_maker:  val('decision-maker') || '—',
+      team_members:    getMembers(),
+      domain_choice:   radio('domain_choice'),
+      hosting_choice:  radio('hosting_choice'),
+      budget_inr:      f.budget_inr.value,
+      budget_gbp:      Math.round(parseInt(f.budget_inr.value) / 105.8),
+      budget_note:     val('budget-note') || '—',
+      website_purpose: val('website-purpose'),
+      page_count:      val('page-count') || '—',
+      reference_sites: val('reference-sites') || '—',
+      content_ready:   getChecked('content_ready'),
+      timeline:        val('timeline') || '—',
+      extra_notes:     val('extra-notes') || '—',
+      has_document:    document.getElementById('doc-upload').files.length > 0 ? `Yes — "${document.getElementById('doc-upload').files[0].name}" (client to email separately)` : 'No',
+    };
+
+    try {
+      // Replace 'YOUR_SERVICE_ID' and 'YOUR_TEMPLATE_ID' with your EmailJS IDs
+      await emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', params);
+      showToast('Brief submitted — we\'ll be in touch within 1–2 days.');
+      f.reset();
+      document.getElementById('budget-display').innerHTML = '₹30,000 <sub>≈ £280</sub>';
+      document.getElementById('file-name').textContent = '';
+    } catch (err) {
+      console.error(err);
+      showToast('Something went wrong. Please email us directly.', true);
+    } finally {
+      btn.disabled = false;
+      btn.querySelector('span').textContent = 'Submit Project Brief';
+    }
+  });
+</script>
+</body>
+</html>
